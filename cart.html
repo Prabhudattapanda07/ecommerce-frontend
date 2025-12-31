@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+    <div class="logo">
+        <h2>ShopLogo</h2>
+    </div>
+
+    <nav class="nav-menu">
+        <a href="index.html">Home</a>
+        <a href="index.html#products">Products</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+    </nav>
+
+    <div class="cart">
+        🛒 <span class="cart-count">0</span>
+    </div>
+
+    <a href="login-signup.html" id="loginLink" class="auth-link">Login</a>
+    <button id="logoutBtn" class="auth-link" style="display:none;">Logout</button>
+    <span id="userInfo" style="display:none; margin: 0 10px;"></span>
+
+    <div class="hamburger">☰</div>
+</header>
+
+<!-- Cart Section -->
+<section class="cart-section">
+    <h1>Your Shopping Cart</h1>
+    <div id="cartItems" class="cart-items">
+        <!-- Cart items will be injected here -->
+    </div>
+
+    <div class="cart-summary">
+        <p>Total: ₹<span id="totalPrice">0</span></p>
+        <button id="checkoutBtn">Proceed to Checkout</button>
+        <a href="index.html" class="continue-shopping">Continue Shopping</a>
+    </div>
+</section>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.24.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.24.0/firebase-auth-compat.js"></script>
+
+<!-- Auth Utils -->
+<script src="scripts/auth-utils.js"></script>
+<script src="scripts/cart.js"></script>
+
+<!-- Auth check and logout handler -->
+<script>
+    // Require authentication for cart page
+    document.addEventListener('DOMContentLoaded', () => {
+        requireAuth().catch(() => {
+            // Redirect will happen automatically
+        });
+        
+        const logoutBtn = document.getElementById('logoutBtn');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', () => {
+                if (typeof logout === 'function') {
+                    logout();
+                } else {
+                    auth.signOut().then(() => {
+                        window.location.href = "login-signup.html";
+                    });
+                }
+            });
+        }
+    });
+</script>
+</body>
+</html>

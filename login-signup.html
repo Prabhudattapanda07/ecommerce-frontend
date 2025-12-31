@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Sign Up</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+    <div class="logo">
+        <h2>ShopLogo</h2>
+    </div>
+    <nav class="nav-menu">
+        <a href="index.html">Home</a>
+        <a href="index.html#products">Products</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+    </nav>
+    <button id="logoutBtn" style="display:none;">Logout</button>
+    <div class="hamburger">☰</div>
+</header>
+
+<!-- Login / Signup Container -->
+<section class="auth-section">
+    <div class="auth-container">
+
+        <!-- Login Form -->
+        <form id="loginForm" class="auth-form active">
+            <h2>Login</h2>
+            <div class="input-group">
+                <label for="loginEmail">Email</label>
+                <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                <small class="error"></small>
+            </div>
+            <div class="input-group">
+                <label for="loginPassword">Password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                    <span class="toggle-password">👁️</span>
+                </div>
+                <small class="error"></small>
+            </div>
+            <a href="#" class="forgot-password">Forgot Password?</a>
+            <button type="submit">Login</button>
+            <p>Don't have an account? <span id="showSignup">Sign Up</span></p>
+        </form>
+
+        <!-- Signup Form -->
+        <form id="signupForm" class="auth-form">
+            <h2>Sign Up</h2>
+            <div class="input-group">
+                <label for="signupName">Full Name</label>
+                <input type="text" id="signupName" placeholder="Enter your full name" required>
+                <small class="error"></small>
+            </div>
+            <div class="input-group">
+                <label for="signupEmail">Email</label>
+                <input type="email" id="signupEmail" placeholder="Enter your email" required>
+                <small class="error"></small>
+            </div>
+            <div class="input-group">
+                <label for="signupPassword">Password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="signupPassword" placeholder="Enter password" required>
+                    <span class="toggle-password">👁️</span>
+                </div>
+                <small class="error"></small>
+            </div>
+            <div class="input-group">
+                <label for="signupConfirm">Confirm Password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="signupConfirm" placeholder="Confirm password" required>
+                    <span class="toggle-password">👁️</span>
+                </div>
+                <small class="error"></small>
+            </div>
+            <button type="submit">Sign Up</button>
+            <p>Already have an account? <span id="showLogin">Login</span></p>
+        </form>
+
+    </div>
+</section>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.24.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.24.0/firebase-auth-compat.js"></script>
+
+<!-- Auth JS -->
+<script src="scripts/auth.js"></script>
+
+</body>
+</html>
